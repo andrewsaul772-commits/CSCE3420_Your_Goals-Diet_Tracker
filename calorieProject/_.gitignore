@@ -1,0 +1,5 @@
+node_modules/
+data.json
+test/*.tmp.json
+.env
+.DS_Store

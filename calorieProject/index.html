@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Goals - Diet Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><h1>Your Goals</h1><p>Diet Tracker</p></div>
+    <button id="logout" type="button" hidden>Log out</button>
+  </header>
+  <main>
+    <p id="message" role="alert"></p>
+    <section id="auth">
+      <h2>Log in or register</h2>
+      <form id="authForm">
+        <label for="username">Username</label>
+        <input id="username" required autocomplete="username">
+        <label for="password">Password (6+ characters)</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <div class="row"><button type="submit" data-mode="login">Log in</button>
+        <button type="submit" data-mode="register" class="secondary">Register</button></div>
+      </form>
+    </section>
+    <div id="app" hidden>
+      <section>
+        <h2>Day</h2>
+        <label for="date">Date</label>
+        <input id="date" type="date" required>
+      </section>
+      <section>
+        <h2>Add food</h2>
+        <form id="entryForm">
+          <label for="name">Food</label><input id="name" required maxlength="60">
+          <div class="grid">
+            <div><label for="calories">Calories</label><input id="calories" type="number" min="0" max="20000" step="any" required></div>
+            <div><label for="protein">Protein (g)</label><input id="protein" type="number" min="0" max="2000" step="any"></div>
+            <div><label for="carbs">Carbs (g)</label><input id="carbs" type="number" min="0" max="2000" step="any"></div>
+            <div><label for="fat">Fat (g)</label><input id="fat" type="number" min="0" max="2000" step="any"></div>
+          </div>
+          <button type="submit">Add</button>
+        </form>
+        <ul id="entryList"></ul>
+      </section>
+      <section>
+        <h2>Daily summary</h2>
+        <div id="summary"></div>
+        <ul id="feedback"></ul>
+      </section>
+      <section>
+        <h2>Goal day settings</h2>
+        <p class="hint">Choose what counts as a goal day. Set a target of 0 to ignore a nutrient.</p>
+        <form id="goalForm"></form>
+      </section>
+      <section>
+        <h2>Calendar</h2>
+        <div class="row"><button id="prev" type="button" class="secondary">&lt;</button>
+        <strong id="monthLabel"></strong>
+        <button id="next" type="button" class="secondary">&gt;</button></div>
+        <div id="calendar"></div>
+        <p class="hint"><span class="key met"></span>Goal met <span class="key partial"></span>Partly met <span class="key missed"></span>Missed</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

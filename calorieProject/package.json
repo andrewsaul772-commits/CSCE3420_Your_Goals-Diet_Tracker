@@ -1,0 +1,9 @@
+{
+  "name": "your-goals-diet-tracker",
+  "version": "1.0.0",
+  "description": "CSCE 3420 final project: calorie and nutrient tracker",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/api-test.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
